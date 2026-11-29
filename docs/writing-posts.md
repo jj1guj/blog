@@ -14,6 +14,24 @@ docker compose -f compose.dev.yml exec hugo hugo new content posts/<article-name
 
 作成されたファイルの `title` を編集し、`+++` の下に Markdown で本文を書きます。開発環境では下書きも表示されるので、`http://127.0.0.1:28080/` で確認しながら書けます。
 
+### 画像
+
+画像は記事と同じフォルダーに置きます。サイトには長辺 1600px の WebP に縮小したものだけが公開されます。
+
+リポジトリが大きくなりすぎないよう、写真はコミットする前に `tools/shrink-images.sh` で長辺 3200px 以内に縮小し、位置情報などの EXIF を削除します。ImageMagick が必要です（macOS は `brew install imagemagick`、Debian / Ubuntu は `sudo apt install imagemagick`）。
+
+```sh
+tools/shrink-images.sh content/posts/<article-name>/*.jpg
+```
+
+次のコマンドを一度実行しておくと、コミットするたびに追加・変更した画像へ自動で実行されます。
+
+```sh
+git config core.hooksPath .githooks
+```
+
+縮小せずにコミットしたいときは `git commit --no-verify` を使います。
+
 ## 2. push する
 
 書き終えたら `draft = false` にして、commit と push をします。`draft = true` のまま push した記事は、本番環境では公開されません。未来の日付の記事も公開されません。
