@@ -34,6 +34,15 @@ defaultContentLanguage = 'ja'
 # URL プレビュー（SUMMARY_PROXY_URL）の取得結果を 1 週間ごとに取り直す。
 [caches.getresource]
   maxAge = '168h'
+# 縮小した画像はキャッシュ用のフォルダーに保存する。
+# 既定の保存先の resources/ は、コンテナーではソースと同じく読み取り専用になるため。
+[caches.images]
+  dir = ':cacheDir/images'
+# 記事フォルダーのファイルは、記事から参照したものだけを公開する。
+# 写真は縮小版だけを公開し、元の大きな画像（位置情報などの EXIF を含む）は出さない。
+[[cascade]]
+  [cascade.build]
+    publishResources = false
 [params]
   defaultTheme = 'dark'
   # 自動判定だと、公開記事がない状態で起動したときにトップの一覧が空のままになる。

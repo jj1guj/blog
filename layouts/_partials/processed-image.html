@@ -1,0 +1,12 @@
+{{- /*
+  記事に置いた写真を、表示用に縮小した画像リソースを返す。
+  長辺を 1600px 以内に収めて WebP に変換する。元の画像より大きくはしない。
+  再エンコードで EXIF が消えるため、その前に向きの情報を画像に反映しておく。
+  GIF（アニメーションが消える）と SVG（ベクター画像）はそのまま返す。
+*/}}
+{{- $image := . }}
+{{- if and (eq $image.MediaType.MainType "image") (in (slice "jpeg" "png" "webp" "tiff" "bmp") $image.MediaType.SubType) }}
+  {{- $image = $image.Filter images.AutoOrient }}
+  {{- $image = $image.Process "fit 1600x1600 webp q80" }}
+{{- end }}
+{{- return $image }}
