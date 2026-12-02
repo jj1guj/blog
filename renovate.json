@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests"],
+  "timezone": "Asia/Tokyo",
+  "enabledManagers": ["docker-compose", "dockerfile"],
+  "packageRules": [
+    {
+      "description": "タグを変えずに中身だけ作り直されたイメージは、週に1回まとめて更新する。",
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "groupName": "イメージのダイジェスト",
+      "schedule": ["before 9am on monday"]
+    },
+    {
+      "description": "Hugo のタグは v 付き（例：v0.171.0）。",
+      "matchPackageNames": ["ghcr.io/gohugoio/hugo"],
+      "versioning": "semver",
+      "prBodyNotes": [
+        "マージ前に、手元でサイトがビルドでき、表示や画像の処理に違いがないことを確認してください。"
+      ]
+    },
+    {
+      "matchPackageNames": ["ghcr.io/fedify-dev/hollo"],
+      "prBodyNotes": [
+        "マージ前にリリースノートを確認し、ブログ側（publisher、記事ページの反応・コメント表示、Caddyfile）に影響がないか確かめてください。",
+        "本番に反映する前に、Hollo のデータベースとメディア、投稿対応表をバックアップしてください。反映時、デプロイスクリプトは publisher を止めてから Hollo を作り直します。"
+      ]
+    },
+    {
+      "description": "PostgreSQL のメジャーバージョンを上げるには、データの移行が必要なため手動で行う。",
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}

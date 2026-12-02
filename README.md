@@ -36,6 +36,14 @@ flowchart LR
     publisher --> postmap --> caddy
 ```
 
+## イメージのバージョン
+
+`compose.yml`、`compose.dev.yml`、`publisher/Dockerfile` のイメージは、`latest` ではなくバージョンとダイジェストで固定しています。新しいバージョンが出ると、[Renovate](https://docs.renovatebot.com/) が `master` へ更新のプルリクエストを作ります。設定は [renovate.json](renovate.json) にあります。
+
+- 自動でマージはしません。リリースノートを確認してからマージしてください。Hollo の更新では、PR に書かれた確認事項とバックアップの手順に従ってください。
+- タグを変えずに中身だけ作り直されたイメージ（ダイジェストの更新）は、週に1回まとめて PR にします。
+- PostgreSQL のメジャーバージョンを上げるにはデータの移行が必要なため、Renovate の対象外にしています。
+
 ## ライセンス
 
 [MIT License](LICENSE) です。ただし `static/` 以下の favicon 類は対象外です。`layouts/` の一部は [hugo-PaperMod](https://github.com/adityatelange/hugo-PaperMod)（MIT License）をもとにしています。詳しくは [LICENSE](LICENSE) を参照してください。

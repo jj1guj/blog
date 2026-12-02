@@ -1,7 +1,6 @@
 services:
   caddy:
-    image: caddy:latest
-    pull_policy: always
+    image: caddy:2.11.9
     environment:
       BLOG_DOMAIN: ${BLOG_DOMAIN:?Set BLOG_DOMAIN in .env}
       BLOG_URL: ${BLOG_URL:-https://${BLOG_DOMAIN}}
@@ -20,8 +19,7 @@ services:
     restart: unless-stopped
 
   hugo:
-    image: ghcr.io/gohugoio/hugo:latest
-    pull_policy: always
+    image: ghcr.io/gohugoio/hugo:v0.171.0
     user: "0:0"
     command:
       - --watch
@@ -46,8 +44,7 @@ services:
     restart: unless-stopped
 
   hollo:
-    image: ghcr.io/fedify-dev/hollo:latest
-    pull_policy: always
+    image: ghcr.io/fedify-dev/hollo:0.9.26
     environment:
       DATABASE_URL: postgres://hollo:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/hollo
       SECRET_KEY: ${HOLLO_SECRET_KEY:?Set HOLLO_SECRET_KEY in .env}
@@ -64,8 +61,7 @@ services:
     restart: unless-stopped
 
   postgres:
-    image: postgres:18
-    pull_policy: always
+    image: postgres:18.7
     environment:
       POSTGRES_DB: hollo
       POSTGRES_USER: hollo
@@ -80,8 +76,7 @@ services:
     restart: unless-stopped
 
   goatcounter:
-    image: arp242/goatcounter:latest
-    pull_policy: always
+    image: arp242/goatcounter:2.7.0
     command: ["serve", "-listen=:8080", "-automigrate"]
     volumes:
       - goatcounter_data:/home/goatcounter/goatcounter-data
