@@ -18,7 +18,7 @@ partial=$(printf '%s\n' "$files" | while IFS= read -r file; do
 	git diff --quiet -- "$file" || printf '%s\n' "$file"
 done)
 if [ -n "$partial" ]; then
-	echo "ステージ後に変更された画像があります。git add し直してからコミットしてください:" >&2
+	echo "Some images changed after staging. Run git add again and retry the commit:" >&2
 	printf '  %s\n' "$partial" >&2
 	exit 1
 fi

@@ -26,12 +26,12 @@ main() {
 		im_identify='identify'
 		im_convert='convert'
 	else
-		echo "ImageMagick が見つかりません。インストールしてから実行してください。" >&2
+		echo "ImageMagick not found. Install it and try again." >&2
 		return 1
 	fi
 
 	if [ "$#" -eq 0 ]; then
-		echo "使い方: $0 画像ファイル..." >&2
+		echo "Usage: $0 IMAGE..." >&2
 		return 1
 	fi
 
@@ -84,7 +84,7 @@ shrink() {
 	cat "$tmp" >"$file"
 	rm -f "$tmp"
 
-	echo "縮小・メタデータ削除: $file (${width}x${height} → $($im_identify -ping -format '%wx%h\n' "$file" | head -n 1))"
+	echo "Shrank and stripped metadata: $file (${width}x${height} → $($im_identify -ping -format '%wx%h\n' "$file" | head -n 1))"
 }
 
 # 画像に含まれるプロファイルの名前を 1 行に 1 つ出力する。
