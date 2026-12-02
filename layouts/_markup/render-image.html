@@ -16,6 +16,15 @@
     {{- with $u.Fragment -}}
       {{- $src = printf "%s#%s" $src . -}}
     {{- end -}}
+  {{- else -}}
+    {{- /*
+      見つからない画像のパスをそのまま出力すると、公開されないファイルを参照する壊れた記事になり、
+      Fediverse への自動投稿も画像を読めずに失敗する。気づけるよう、ビルドを失敗させる。
+      / から始まるパスは static/ のファイルを指すため対象外とする。
+    */ -}}
+    {{- if not (strings.HasPrefix $u.Path "/") -}}
+      {{- errorf "%s: 画像 %q が記事のフォルダーにも assets/ にも見つかりません" .Position .Destination -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy" "data-zoom-src" $zoomSrc) -}}
