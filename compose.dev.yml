@@ -34,12 +34,16 @@ services:
     restart: unless-stopped
 
   hugo:
+    # 開発中は、保存したファイルをすぐ確認できるよう --watch で差分ビルドする。
+    # Caddy と publisher が参照する current に直接出力する。
+    entrypoint: !reset null
+    restart: unless-stopped
     command:
       - --watch
       - --poll
       - 700ms
       - --destination
-      - /public
+      - /public/current
       - --cleanDestinationDir
       - --noTimes
       - --buildDrafts

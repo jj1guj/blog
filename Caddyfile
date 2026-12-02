@@ -79,18 +79,18 @@
 		@hugo_dir {
 			not path */
 			file {
-				root /srv
+				root /srv/current
 				try_files {path}/index.html
 			}
 		}
 		redir @hugo_dir {path}/ 308
 
 		@hugo file {
-			root /srv
+			root /srv/current
 			try_files {path} {path}/index.html
 		}
 		handle @hugo {
-			root * /srv
+			root * /srv/current
 			try_files {path} {path}/index.html
 			file_server
 		}
@@ -109,7 +109,7 @@
 				header_up X-Forwarded-Proto {blog_scheme}
 				@not_found status 404
 				handle_response @not_found {
-					root * /srv
+					root * /srv/current
 					rewrite * /404.html
 					file_server {
 						status 404
