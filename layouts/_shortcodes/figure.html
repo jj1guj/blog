@@ -3,8 +3,13 @@
         <a href="{{ .Get "link" }}"{{ with .Get "target" }} target="{{ . }}"{{ end }}{{ with .Get "rel" }} rel="{{ . }}"{{ end }}>
     {{- end }}
     {{- $src := .Get "src" }}
-    {{- with .Page.Resources.Get $src }}{{ $src = (partial "processed-image.html" .).RelPermalink }}{{ end }}
+    {{- $zoomSrc := "" }}
+    {{- with .Page.Resources.Get $src }}
+        {{- $src = (partial "processed-image.html" .).RelPermalink }}
+        {{- with partial "zoom-image.html" . }}{{ $zoomSrc = .RelPermalink }}{{ end }}
+    {{- end }}
     <img loading="lazy" src="{{ $src }}{{- if eq (.Get "align") "center" }}#center{{- end }}"
+         {{- with $zoomSrc }} data-zoom-src="{{ . }}"{{ end }}
          {{- if or (.Get "alt") (.Get "caption") }}
          alt="{{ with .Get "alt" }}{{ . }}{{ else }}{{ .Get "caption" | markdownify | plainify }}{{ end }}"
          {{- end -}}

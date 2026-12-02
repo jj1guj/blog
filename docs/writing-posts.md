@@ -16,7 +16,7 @@ docker compose -f compose.dev.yml exec hugo hugo new content posts/<article-name
 
 ### 画像
 
-画像は記事と同じフォルダーに置きます。サイトには長辺 1600px の WebP に縮小したものだけが公開されます。
+画像は記事と同じフォルダーに置きます。サイトには長辺 1600px の WebP に縮小したものが公開され、元の画像は公開されません。長辺が 1600px を超える画像は、タップしたときの拡大表示用に長辺 2400px の WebP も公開されます。
 
 リポジトリが大きくなりすぎないよう、写真はコミットする前に `tools/shrink-images.sh` で長辺 3200px 以内に縮小し、位置情報などの EXIF を削除します。ImageMagick が必要です（macOS は `brew install imagemagick`、Debian / Ubuntu は `sudo apt install imagemagick`）。
 

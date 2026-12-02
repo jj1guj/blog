@@ -1,9 +1,13 @@
 {{- $u := urls.Parse .Destination -}}
 {{- $src := $u.String -}}
+{{- $zoomSrc := "" -}}
 {{- if not $u.IsAbs -}}
   {{- $path := strings.TrimPrefix "./" $u.Path -}}
   {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
     {{- $src = (partial "processed-image.html" .).RelPermalink -}}
+    {{- with partial "zoom-image.html" . -}}
+      {{- $zoomSrc = .RelPermalink -}}
+    {{- end -}}
     {{- with $u.RawQuery -}}
       {{- $src = printf "%s?%s" $src . -}}
     {{- end -}}
@@ -12,7 +16,7 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy") -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy" "data-zoom-src" $zoomSrc) -}}
 {{- if .IsBlock -}}
   <figure class="image-figure">
 {{- end -}}

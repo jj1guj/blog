@@ -1,0 +1,15 @@
+{{- /*
+  記事の画像を拡大表示するとき（assets/js/image-zoom.js）に使う、大きめの画像リソースを返す。
+  長辺を 2400px 以内に収めて WebP に変換する。高解像度の画面で全画面に出しても粗くならない大きさにする。
+  本文用の画像（processed-image.html、長辺 1600px）より大きくならない画像や、
+  GIF・SVG のように縮小しない画像では、本文用と同じものになるので何も返さない。
+*/}}
+{{- $zoom := false }}
+{{- $image := . }}
+{{- if and (eq $image.MediaType.MainType "image") (in (slice "jpeg" "png" "webp" "tiff" "bmp") $image.MediaType.SubType) }}
+  {{- $image = $image.Filter images.AutoOrient }}
+  {{- if gt (math.Max $image.Width $image.Height) 1600 }}
+    {{- $zoom = $image.Process "fit 2400x2400 webp q80" }}
+  {{- end }}
+{{- end }}
+{{- return $zoom }}
