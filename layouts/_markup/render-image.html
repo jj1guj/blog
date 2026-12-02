@@ -23,7 +23,7 @@
       / から始まるパスは static/ のファイルを指すため対象外とする。
     */ -}}
     {{- if not (strings.HasPrefix $u.Path "/") -}}
-      {{- errorf "%s: 画像 %q が記事のフォルダーにも assets/ にも見つかりません" .Position .Destination -}}
+      {{- errorf "Image %q not found in the page bundle or assets/. See %s." .Destination .Position -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
