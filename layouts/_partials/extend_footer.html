@@ -247,5 +247,9 @@ document.querySelectorAll(".post-content pre > code").forEach((codeBlock) => {
   {{- $shareScript := resources.Get "js/share-buttons.js" | minify | fingerprint }}
   <script src="{{ $shareScript.RelPermalink }}" integrity="{{ $shareScript.Data.Integrity }}" defer></script>
   {{- end }}
+  {{- if .IsPage }}
+  {{- $zoomScript := resources.Get "js/image-zoom.js" | minify | fingerprint }}
+  <script src="{{ $zoomScript.RelPermalink }}" integrity="{{ $zoomScript.Data.Integrity }}" defer></script>
+  {{- end }}
   {{- $federationScript := resources.Get "js/blog-federation.js" | minify | fingerprint }}
   <script src="{{ $federationScript.RelPermalink }}" integrity="{{ $federationScript.Data.Integrity }}" defer></script>
