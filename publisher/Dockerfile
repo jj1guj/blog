@@ -1,4 +1,4 @@
-FROM node:lts-slim
+FROM node:26.14.0-slim
 
 ENV NODE_ENV=production
 WORKDIR /app
