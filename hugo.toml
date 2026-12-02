@@ -39,7 +39,9 @@ defaultContentLanguage = 'ja'
 [caches.images]
   dir = ':cacheDir/images'
 # 記事フォルダーのファイルは、記事から参照したものだけを公開する。
-# 写真は縮小版だけを公開し、元の大きな画像（位置情報などの EXIF を含む）は出さない。
+# 本文には縮小版を表示する。縮小前に Fediverse へ投稿した記事の本文は元の画像の URL を参照しているため、
+# 参照された画像は元のファイルも公開する（layouts/_markup/render-image.html）。
+# 元の画像の EXIF（位置情報など）は、コミット前に .githooks/pre-commit で削除する。
 [[cascade]]
   [cascade.build]
     publishResources = false

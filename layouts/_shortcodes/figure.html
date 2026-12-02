@@ -5,6 +5,8 @@
     {{- $src := .Get "src" }}
     {{- $zoomSrc := "" }}
     {{- with .Page.Resources.Get $src }}
+        {{- /* 縮小前に Fediverse へ投稿した記事は、本文で元の画像の URL を参照しているため、元の画像も公開する。 */}}
+        {{- .Publish }}
         {{- $src = (partial "processed-image.html" .).RelPermalink }}
         {{- with partial "zoom-image.html" . }}{{ $zoomSrc = .RelPermalink }}{{ end }}
     {{- end }}
