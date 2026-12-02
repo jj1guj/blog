@@ -3,6 +3,9 @@ locale = 'ja-jp'
 title = 'JJ1GUJのブログ'
 theme = 'PaperMod'
 defaultContentLanguage = 'ja'
+# front matter のオフセットのない日時は、このタイムゾーンとして扱う。
+# 新規記事の date も archetypes/default.md でこのタイムゾーンで出力する。
+timeZone = 'Asia/Tokyo'
 # 記事の分類はタグだけを使う。カテゴリーは使わないので定義しない。
 [taxonomies]
   tag = 'tags'
