@@ -392,6 +392,16 @@ test("行内数式の隣に数字や別の数式がある場合も区切りを�
   assert.ok(status.includes("\\$\u200b$x$\u200b2 と $x$\u200b$x$"));
 });
 
+test("data-publisher-omit を付けた要素は中身ごと省く", () => {
+  const status = createStatusText(article(
+    "omit",
+    "埋め込み",
+    '<p>前</p><div data-publisher-omit><iframe src="https://example.com/embed"></iframe><p>省く文</p></div><p>後</p>',
+  ));
+  assert.ok(status.includes("前\n\n後"));
+  assert.doesNotMatch(status, /iframe|省く文/);
+});
+
 test("全文の欠落や変換できない要素を明示的に拒否する", () => {
   assert.throws(
     () => createStatusText({ path: "/posts/missing/", title: "題名", url: `${blogUrl}/posts/missing/` }),

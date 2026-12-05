@@ -5,6 +5,8 @@ import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 
 const UNSUPPORTED_ELEMENTS = "audio, canvas, embed, iframe, math, object, script, style, svg, video";
+// 本文に同じ情報があり、投稿では省いてよい要素（埋め込みなど）に付ける属性。
+const OMITTED_ELEMENTS = "[data-publisher-omit]";
 
 function extractMath(root: HTMLElement): Map<string, { markdown: string; display: boolean }> {
   const expressions = new Map<string, { markdown: string; display: boolean }>();
@@ -90,6 +92,10 @@ export function extractArticleImages(html: string, articleUrl: string): ArticleI
 }
 
 function prepareArticle(root: HTMLElement, articleUrl: string): void {
+  for (const element of Array.from(root.querySelectorAll(OMITTED_ELEMENTS))) {
+    element.parentNode?.removeChild(element);
+  }
+
   const unsupported = root.querySelector(UNSUPPORTED_ELEMENTS);
   if (unsupported) {
     throw new Error(`Cannot convert <${unsupported.tagName.toLowerCase()}> to Markdown`);
