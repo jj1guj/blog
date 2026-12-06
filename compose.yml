@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: caddy:2.11.9
+    image: caddy:2.11.9@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
     environment:
       BLOG_DOMAIN: ${BLOG_DOMAIN:?Set BLOG_DOMAIN in .env}
       BLOG_URL: ${BLOG_URL:-https://${BLOG_DOMAIN}}
@@ -38,7 +38,7 @@ services:
     working_dir: /src
 
   hollo:
-    image: ghcr.io/fedify-dev/hollo:0.9.26
+    image: ghcr.io/fedify-dev/hollo:0.9.26@sha256:a10dd500445f8c56c09c5d6b0021889e5edf71dc93228389147211b49b5e7bfc
     environment:
       DATABASE_URL: postgres://hollo:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/hollo
       SECRET_KEY: ${HOLLO_SECRET_KEY:?Set HOLLO_SECRET_KEY in .env}
@@ -55,7 +55,7 @@ services:
     restart: unless-stopped
 
   postgres:
-    image: postgres:18.7
+    image: postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
     environment:
       POSTGRES_DB: hollo
       POSTGRES_USER: hollo
@@ -70,7 +70,7 @@ services:
     restart: unless-stopped
 
   goatcounter:
-    image: arp242/goatcounter:2.7.0
+    image: arp242/goatcounter:2.7.0@sha256:791df3317bf5ce379511181a4802aaf29127a318b372d4fe39ec59e1c5af44be
     command: ["serve", "-listen=:8080", "-automigrate"]
     volumes:
       - goatcounter_data:/home/goatcounter/goatcounter-data
