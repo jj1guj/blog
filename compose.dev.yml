@@ -24,7 +24,7 @@ services:
 
   # Hollo 内の localhost を、ホストで動く Misskey の同じポートへ中継します。
   local-fediverse-relay:
-    image: alpine/socat:1.8.1.3
+    image: alpine/socat:1.8.1.3@sha256:0e7fa20211dba39c1759e602901c4b0121a17ab626cdce7f2c001ad73a5f6771
     network_mode: service:hollo
     command:
       - TCP6-LISTEN:${LOCAL_FEDIVERSE_PORT:-61812},fork,reuseaddr,ipv6only=0
