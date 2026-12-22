@@ -38,7 +38,7 @@ services:
     working_dir: /src
 
   hollo:
-    image: ghcr.io/fedify-dev/hollo:0.9.26@sha256:a10dd500445f8c56c09c5d6b0021889e5edf71dc93228389147211b49b5e7bfc
+    image: ghcr.io/fedify-dev/hollo:0.9.27@sha256:80c06dcd820b445021117cb97c07e4eb36b7ad66b681e16e60a6a579b923e40e
     environment:
       DATABASE_URL: postgres://hollo:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/hollo
       SECRET_KEY: ${HOLLO_SECRET_KEY:?Set HOLLO_SECRET_KEY in .env}
