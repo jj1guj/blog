@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
 
   hugo:
-    image: ghcr.io/gohugoio/hugo:v0.173.1@sha256:de8d15c3cdc2b0b595e83231d8d0bc4ca741516e57fdd5c41a0988ab258ae227
+    image: ghcr.io/gohugoio/hugo:v0.174.0@sha256:c42268812f02da6500283ca4969a4eb93fe95a640a97765aa578e003cc0e3b40
     user: "0:0"
     # サイト全体を一度だけビルドして終了する。記事などを変えたら `docker compose run --rm hugo` で
     # ビルドし直す。--watch の差分ビルドは変更を拾い漏らすことがあるため、本番では使わない。
